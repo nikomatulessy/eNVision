@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eNVision | FAQs</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="dark-header">
+        <div class="logo">eNVision</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="rewards.html">Rewards</a>
+            <a href="about-us.html">About Us</a>
+            <a href="order.html">Order</a>
+            <a href="#" onclick="openModal('signInModal')" style="margin-left: 48px; text-decoration: underline;">Sign In</a>
+            <a href="#" onclick="openModal('signUpModal')" style="font-weight: bold;">Sign Up</a>
+            <a href="order.html" class="cart-link" style="margin-left: 48px;">Cart <span id="cart-count">0</span></a>
+        </nav>
+    </header>
+
+    <section class="faqs-page-new">
+        <div class="faqs-header">
+            <h1>Frequently Asked<br>Questions</h1>
+            <span>eNVision</span>
+        </div>
+
+        <div class="faqs-hero-img">
+            <img src="assets/banner-faqs.jpg" alt="Miu Miu Glasses">
+        </div>
+
+        <div class="faqs-quote" style="margin-top: 40px; margin-bottom: 60px;">
+            <h3>"We bridge the gap between<br>timeless silhouettes and avant-<br>garde materials, creating optical<br>pieces for the discerning few."</h3>
+            <span>eNVision</span>
+        </div>
+
+        <div class="faqs-list">
+            <div class="faq-block">
+                <h4>01. Ordering & Exclusive Collection</h4>
+                <p>Every eNVision optical piece is engineered as an architectural approach to human vision. Orders placed through our digital platform are meticulously prepared by our artisans within 24-48 hours. Standard complimentary shipping takes 3-5 business days, ensuring your exclusive frames arrive securely packed with their dedicated premium cases and certified authenticity cards.</p>
+            </div>
+            
+            <div class="faq-block">
+                <h4>02. The eNVision Rewards & Membership</h4>
+                <p>To ensure a seamless digital ecosystem, users can integrate their accounts during the checkout process. For our internal network, entering your valid student or membership ID automatically links your order history to our centralized database, streamlining automated check-ins and verified tracking for future platform updates. Please double-check your credentials before final submission.</p>
+            </div>
+            
+            <div class="faq-block">
+                <h4>03. Returns & Lifelong Craftsmanship Warranty</h4>
+                <p>We hold our craftsmanship to the highest standards. Complimentary returns and exchanges are available within 14 days of delivery, provided the security seal remains unbroken. Additionally, every eNVision frame is backed by a limited lifetime warranty covering structural manufacturing anomalies, ensuring your visionary investment remains timeless.</p>
+            </div>
+            
+            <div class="faq-block">
+                <h4>04. Global Care & Bespoke Inquiries</h4>
+                <p>eNVision ships globally via premium insured couriers to maintain product integrity. For custom lens fittings, prescription integrations, or private concierge assistance, you can seamlessly contact our dedicated support team via the channels provided in the footer below. Our specialists are trained to assist you with precise facial metrics and frame tuning advice.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="dark-footer">
+        <div class="footer-grid">
+            <div class="footer-col"><h4 class="logo-small">eNVision</h4><p class="copyright">&copy; 2026 eNVision Optical. All Rights Reserved.</p></div>
+            <div class="footer-col"><h4>Explore</h4><a href="index.html">Home</a><a href="products.html">Products</a><a href="rewards.html">Rewards</a></div>
+            <div class="footer-col"><h4>Company</h4><a href="about-us.html">About Us</a><a href="about-us.html#founder">Founder</a></div>
+            <div class="footer-col"><h4>Services</h4><a href="order.html">Order Now</a><a href="faqs.html" class="active">FAQs</a></div>
+            <div class="footer-col"><h4>Contact Us</h4><a href="contact.html">Email</a><a href="contact.html">Phone</a><a href="contact.html">Store Location</a></div>
+        </div>
+    </footer>
+
+    <div id="signInModal" class="modal-overlay"><div class="modal-content"><span class="close-btn" onclick="closeModal('signInModal')">&times;</span><h2>Sign In</h2><p class="modal-sub">Access your eNVision digital account.</p><form onsubmit="handleAuth(event, 'signInModal')"><input type="email" placeholder="Email" required><input type="password" placeholder="Password" required><button type="submit" class="btn-primary">SIGN IN</button></form><p class="modal-footer-text">Don't have an account? <a href="#" onclick="switchModal('signInModal', 'signUpModal')">Sign Up</a></p></div></div>
+    <div id="signUpModal" class="modal-overlay"><div class="modal-content"><span class="close-btn" onclick="closeModal('signUpModal')">&times;</span><h2>Create Account</h2><p class="modal-sub">Join the eNVision network to manage your orders.</p><form onsubmit="handleAuth(event, 'signUpModal')"><input type="text" placeholder="Name" required><input type="email" placeholder="Email" required><input type="password" placeholder="Password" required><button type="submit" class="btn-primary">SIGN UP</button></form><p class="modal-footer-text">Already have an account? <a href="#" onclick="switchModal('signUpModal', 'signInModal')">Sign In</a></p></div></div>
+    <div id="authSuccessModal" class="modal-overlay"><div class="modal-content text-center"><h2>SUCCESS</h2><p class="modal-sub">Your authentication was successful. Welcome to the eNVision digital ecosystem.</p><button class="btn-primary" onclick="closeModal('authSuccessModal')">Start Exploring</button></div></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

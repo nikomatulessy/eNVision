@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eNVision | Collection</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="dark-header">
+        <div class="logo">eNVision</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="products.html" class="active">Products</a>
+            <a href="rewards.html">Rewards</a>
+            <a href="about-us.html">About Us</a>
+            <a href="order.html">Order</a>
+            <a href="#" onclick="openModal('signInModal')" style="margin-left: 48px; text-decoration: underline;">Sign In</a>
+            <a href="#" onclick="openModal('signUpModal')" style="font-weight: bold;">Sign Up</a>
+            <a href="order.html" class="cart-link" style="margin-left: 48px;">Cart <span id="cart-count">0</span></a>
+        </nav>
+    </header>
+
+    <section class="products">
+        <h2 class="section-title">The Collection</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-img-box">
+                    <img src="assets/produk-10.jpg" alt="Aviator">
+                </div>
+                <div class="prod-header">
+                    <h3>Aviator</h3>
+                    <span class="price">$1195</span>
+                </div>
+                <p class="desc">Premium double-bridge titanium frames paired with vintage green-tinted protective lenses.</p>
+                <button class="btn-cart" onclick="addToCart('Aviator', 1195)">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img-box">
+                    <img src="assets/produk-9.jpg" alt="Aura Horizon">
+                </div>
+                <div class="prod-header">
+                    <h3>Aura Horizon</h3>
+                    <span class="price">$870</span>
+                </div>
+                <p class="desc">Architectural wrap-around sunglasses featuring minimalist rimless dark tinted lenses.</p>
+                <button class="btn-cart" onclick="addToCart('Aura Horizon', 870)">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img-box">
+                    <img src="assets/produk-8.jpg" alt="Ibiza le Mask">
+                </div>
+                <div class="prod-header">
+                    <h3>Ibiza le Mask</h3>
+                    <span class="price">$600</span>
+                </div>
+                <p class="desc">Futuristic oversized shield sunglasses with a silver frame and dark grey protective lenses.</p>
+                <button class="btn-cart" onclick="addToCart('Ibiza le Mask', 600)">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img-box">
+                    <img src="assets/produk-7.jpg" alt="Onyx Core">
+                </div>
+                <div class="prod-header">
+                    <h3>Onyx Core</h3>
+                    <span class="price">$2250</span>
+                </div>
+                <p class="desc">Bold, thick-rimmed acetate optical glasses featuring a classic black polished finish.</p>
+                <button class="btn-cart" onclick="addToCart('Onyx Core', 2250)">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img-box">
+                    <img src="assets/produk-6.jpg" alt="Beckett Slate">
+                </div>
+                <div class="prod-header">
+                    <h3>Beckett Slate</h3>
+                    <span class="price">$1185</span>
+                </div>
+                <p class="desc">Structured double-bridge metal frames paired with dark grey protective lenses.</p>
+                <button class="btn-cart" onclick="addToCart('Beckett Slate', 1185)">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img-box">
+                    <img src="assets/produk-5.jpg" alt="Aura Rose Silhouette">
+                </div>
+                <div class="prod-header">
+                    <h3>Aura Rose Silhouette</h3>
+                    <span class="price">$760</span>
+                </div>
+                <p class="desc">Rimless geometric sunglasses with a soft rose-gradient tint and delicate gold temples.</p>
+                <button class="btn-cart" onclick="addToCart('Aura Rose Silhouette', 760)">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img-box">
+                    <img src="assets/produk-4.jpg" alt="Havana Heritage">
+                </div>
+                <div class="prod-header">
+                    <h3>Havana Heritage</h3>
+                    <span class="price">$400</span>
+                </div>
+                <p class="desc">Classic square silhouettes in rich tortoiseshell acetate with dark protective lenses.</p>
+                <button class="btn-cart" onclick="addToCart('Havana Heritage', 400)">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img-box">
+                    <img src="assets/produk-3.jpg" alt="Emerald Gothic Cross">
+                </div>
+                <div class="prod-header">
+                    <h3>Emerald Gothic Cross</h3>
+                    <span class="price">$1600</span>
+                </div>
+                <p class="desc">Translucent emerald frames featuring hand-sculpted gothic silver hardware.</p>
+                <button class="btn-cart" onclick="addToCart('Emerald Gothic Cross', 1600)">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img-box">
+                    <img src="assets/produk-2.jpg" alt="Obsidian Sterling">
+                </div>
+                <div class="prod-header">
+                    <h3>Obsidian Sterling</h3>
+                    <span class="price">$860</span>
+                </div>
+                <p class="desc">Classic thick-rimmed oval frames meticulously carved from high-gloss Japanese acetate.</p>
+                <button class="btn-cart" onclick="addToCart('Obsidian Sterling', 860)">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img-box">
+                    <img src="assets/produk-1.avif" alt="Luminary Vert">
+                </div>
+                <div class="prod-header">
+                    <h3>Luminary Vert</h3>
+                    <span class="price">$520</span>
+                </div>
+                <p class="desc">Pastel green rectangular frames with subtle monogram detailing and polarized lenses.</p>
+                <button class="btn-cart" onclick="addToCart('Luminary Vert', 520)">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="dark-footer">
+        <div class="footer-grid">
+            <div class="footer-col"><h4 class="logo-small">eNVision</h4><p class="copyright">&copy; 2026 eNVision Optical. All Rights Reserved.</p></div>
+            <div class="footer-col"><h4>Explore</h4><a href="index.html">Home</a><a href="products.html">Products</a><a href="rewards.html">Rewards</a></div>
+            <div class="footer-col"><h4>Company</h4><a href="about-us.html">About Us</a><a href="about-us.html#founder">Founder</a></div>
+            <div class="footer-col"><h4>Services</h4><a href="order.html">Order Now</a><a href="faqs.html">FAQs</a></div>
+            <div class="footer-col"><h4>Contact Us</h4><a href="contact.html">Email</a><a href="contact.html">Phone</a><a href="contact.html">Store Location</a></div>
+        </div>
+    </footer>
+
+    <div id="signInModal" class="modal-overlay"><div class="modal-content"><span class="close-btn" onclick="closeModal('signInModal')">&times;</span><h2>Sign In</h2><p class="modal-sub">Access your eNVision digital account.</p><form onsubmit="handleAuth(event, 'signInModal')"><input type="email" placeholder="Email" required><input type="password" placeholder="Password" required><button type="submit" class="btn-primary">SIGN IN</button></form><p class="modal-footer-text">Don't have an account? <a href="#" onclick="switchModal('signInModal', 'signUpModal')">Sign Up</a></p></div></div>
+    <div id="signUpModal" class="modal-overlay"><div class="modal-content"><span class="close-btn" onclick="closeModal('signUpModal')">&times;</span><h2>Create Account</h2><p class="modal-sub">Join the eNVision network to manage your orders.</p><form onsubmit="handleAuth(event, 'signUpModal')"><input type="text" placeholder="Name" required><input type="email" placeholder="Email" required><input type="password" placeholder="Password" required><button type="submit" class="btn-primary">SIGN UP</button></form><p class="modal-footer-text">Already have an account? <a href="#" onclick="switchModal('signUpModal', 'signInModal')">Sign In</a></p></div></div>
+    <div id="authSuccessModal" class="modal-overlay"><div class="modal-content text-center"><h2>SUCCESS</h2><p class="modal-sub">Your authentication was successful. Welcome to the eNVision digital ecosystem.</p><button class="btn-primary" onclick="closeModal('authSuccessModal')">Start Exploring</button></div></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

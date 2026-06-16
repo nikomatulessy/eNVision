@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eNVision | Place Order</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="dark-header">
+        <div class="logo">eNVision</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="rewards.html">Rewards</a>
+            <a href="about-us.html">About Us</a>
+            <a href="order.html" class="active">Order</a>
+            <a href="#" onclick="openModal('signInModal')" style="margin-left: 48px; text-decoration: underline;">Sign In</a>
+            <a href="#" onclick="openModal('signUpModal')" style="font-weight: bold;">Sign Up</a>
+            <a href="order.html" class="cart-link" style="margin-left: 48px;">Cart <span id="cart-count">0</span></a>
+        </nav>
+    </header>
+
+    <section class="order-container">
+        <div class="form-section" style="padding-left: 0; padding-right: 60px; border-left: none; border-right: 1px solid #e6e1da;">
+            <h2 style="font-size:24px; margin-bottom:24px;">Checkout Details</h2>
+            <div id="error-message-box" class="error-box" style="display:none;"></div>
+            
+            <form id="checkoutForm" onsubmit="validateCheckoutForm(event)">
+                <div class="form-group"><label>Full Name</label><input type="text" id="fullName" placeholder="Enter your full name"></div>
+                <div class="form-group"><label>Email Address</label><input type="email" id="emailAddr" placeholder="name@example.com"></div>
+                <div class="form-group"><label>Phone Number</label><input type="tel" id="phoneNum" placeholder="+6286767676767"></div>
+                <div class="form-group"><label>Delivery Address</label><textarea id="address" placeholder="Enter your full shipping address" rows="3" style="width: 100%; padding: 14px; border: 1px solid #dcd6cd; font-family: inherit; font-size: 14px; background: #fff;"></textarea></div>
+                <div class="form-group"><label>Payment Method</label>
+                    <select id="payMethod">
+                        <option value="">-- Select Payment Method --</option>
+                        <option value="credit">Credit/Debit Card</option>
+                        <option value="transfer">Bank Transfer</option>
+                        <option value="ewallet">e-Wallet</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Shipping Method</label>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="shippingMethod" value="standard"> Standard Insured Courier</label>
+                        <label class="radio-label"><input type="radio" name="shippingMethod" value="express"> Priority Overnight</label>
+                    </div>
+                </div>
+                <div class="form-group" style="margin-top:32px;">
+                    <label class="checkbox-label"><input type="checkbox" id="termsAgreement"> I agree to eNVision's limited lifetime craftsmanship policy.</label>
+                </div>
+                <button type="submit" class="btn-primary" style="margin-top:16px;">PLACE ORDER</button>
+            </form>
+        </div>
+
+        <div class="cart-section" style="padding-right: 0; padding-left: 60px;">
+            <h2 style="font-size:24px; margin-bottom:24px;">Your Shopping Cart</h2>
+            <div id="cart-items-list">
+                <p style="color: #7d776f;">Your cart is empty.</p>
+            </div>
+            <div class="cart-summary-box">
+                <div class="summary-row"><span>Subtotal:</span><span id="subtotal-val">$0</span></div>
+                <div class="summary-row"><span>Shipping:</span><span id="shipping-val">Complimentary</span></div>
+                <div class="summary-row total-row"><span>Total:</span><span id="total-val">$0</span></div>
+                <button class="btn-outline" style="width:100%; margin-top:24px; padding:8px; font-size:12px;" onclick="clearCart()">Clear Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <div id="orderSuccessModal" class="modal-overlay">
+        <div class="modal-content text-center">
+            <h2>ORDER CONFIRMED</h2>
+            <p class="modal-sub">Thank you for choosing eNVision. Your bespoke pieces will be prepared shortly.</p>
+            <button class="btn-primary" onclick="finalizeOrder()">Back to Home</button>
+        </div>
+    </div>
+
+    <footer class="dark-footer">
+        <div class="footer-grid">
+            <div class="footer-col"><h4 class="logo-small">eNVision</h4><p class="copyright">&copy; 2026 eNVision Optical. All Rights Reserved.</p></div>
+            <div class="footer-col"><h4>Explore</h4><a href="index.html">Home</a><a href="products.html">Products</a><a href="rewards.html">Rewards</a></div>
+            <div class="footer-col"><h4>Company</h4><a href="about-us.html">About Us</a><a href="about-us.html#founder">Founder</a></div>
+            <div class="footer-col"><h4>Services</h4><a href="order.html">Order Now</a><a href="faqs.html">FAQs</a></div>
+            <div class="footer-col"><h4>Contact Us</h4><a href="contact.html">Email</a><a href="contact.html">Phone</a><a href="contact.html">Store Location</a></div>
+        </div>
+    </footer>
+
+    <div id="signInModal" class="modal-overlay"><div class="modal-content"><span class="close-btn" onclick="closeModal('signInModal')">&times;</span><h2>Sign In</h2><p class="modal-sub">Access your eNVision digital account.</p><form onsubmit="handleAuth(event, 'signInModal')"><input type="email" placeholder="Email" required><input type="password" placeholder="Password" required><button type="submit" class="btn-primary">SIGN IN</button></form><p class="modal-footer-text">Don't have an account? <a href="#" onclick="switchModal('signInModal', 'signUpModal')">Sign Up</a></p></div></div>
+    <div id="signUpModal" class="modal-overlay"><div class="modal-content"><span class="close-btn" onclick="closeModal('signUpModal')">&times;</span><h2>Create Account</h2><p class="modal-sub">Join the eNVision network to manage your orders.</p><form onsubmit="handleAuth(event, 'signUpModal')"><input type="text" placeholder="Name" required><input type="email" placeholder="Email" required><input type="password" placeholder="Password" required><button type="submit" class="btn-primary">SIGN UP</button></form><p class="modal-footer-text">Already have an account? <a href="#" onclick="switchModal('signUpModal', 'signInModal')">Sign In</a></p></div></div>
+    <div id="authSuccessModal" class="modal-overlay"><div class="modal-content text-center"><h2>SUCCESS</h2><p class="modal-sub">Your authentication was successful. Welcome to the eNVision digital ecosystem.</p><button class="btn-primary" onclick="closeModal('authSuccessModal')">Start Exploring</button></div></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
